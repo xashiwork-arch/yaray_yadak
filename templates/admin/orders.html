@@ -1,0 +1,54 @@
+{% extends "admin/layout.html" %}
+{% block title %}مدیریت سفارش‌ها | یارا یدک{% endblock %}
+
+{% block admin_content %}
+<div class="card">
+  <h3>مدیریت سفارش‌های خرده و همکار</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>کد سفارش</th><th>مشتری / نوع</th><th>اقلام</th><th>مبلغ</th><th>تغییر وضعیت</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td><strong>{{ o.order_code }}</strong></td>
+            <td>{{ o.customer_name }}<br /><small>{{ o.customer_phone }} | {{ o.city }}</small></td>
+            <td>
+              {% for it in o['items'] %}
+                <div style="font-size:0.8rem;">{{ it.product_name }} × {{ it.qty|fa_num }}</div>
+              {% endfor %}
+            </td>
+            <td><strong>{{ o.total_amount|fa_price }} ت</strong><br /><small>{{ 'همکار' if o.pricing_mode == 'wholesale' else 'خرده' }}</small></td>
+            <td>
+              <form action="{{ url_for('admin_orders') }}" method="post" style="display:flex;gap:6px;">
+                <input type="hidden" name="order_id" value="{{ o.id }}" />
+                <select name="order_status" class="form-control" style="padding:4px 8px;">
+                  {% for st in ['ثبت‌شده', 'تأیید شده', 'در حال آماده‌سازی', 'ارسال شده', 'تحویل شده'] %}
+                    <option value="{{ st }}" {% if o.order_status == st %}selected{% endif %}>{{ st }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">ثبت</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if returns %}
+  <div class="card">
+    <h3>درخواست‌های تعویض و مرجوعی مشتریان</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>سفارش</th><th>نوع</th><th>دلیل</th><th>وضعیت</th></tr></thead>
+        <tbody>
+          {% for r in returns %}
+            <tr><td>{{ r.order_code }}</td><td>{{ r.request_type }}</td><td>{{ r.reason }}</td><td>{{ r.status }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

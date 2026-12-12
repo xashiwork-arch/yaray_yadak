@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}اطلاعات و پشتیبانی | یارا یدک{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:920px;">
+  {% if page_key == 'about' %}
+    <div class="card">
+      <h1 style="margin-top:0;color:var(--navy-900);">درباره فروشگاه تخصصی یارا یدک</h1>
+      <p>یارا یدک با هدف ایجاد یک مرجع شفاف و مهندسی‌شده برای تأمین قطعات یدکی خودروهای جک، لیفان، ام‌وی‌ام، چری، جیلی، گریت‌وال و برلیانس طراحی شده است. در ساختار یارا یدک هر قطعه دارای شناسه یکتا، کد فنی OEM، کدهای معادل تأییدشده و جدول سازگاری دقیق با مدل‌ها و سال‌های ساخت خودرو است.</p>
+    </div>
+  {% elif page_key == 'contact' %}
+    <div class="detail-grid">
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--navy-900);">تماس با یارا یدک</h2>
+        <p><strong>انبار و دفتر مرکزی:</strong> تهران، خیابان چراغ‌برق، مجتمع تجاری یارا یدک، طبقه ۲</p>
+        <p><strong>تلفن فروش خرده:</strong> ۰۲۱-۸۸۰۰۴۳۲۱</p>
+        <p><strong>واحد همکاران و تعمیرگاه‌ها:</strong> ۰۲۱-۸۸۰۰۴۳۲۲</p>
+        <p><strong>ایمیل:</strong> info@yarayadak.ir</p>
+      </div>
+      <div class="card">
+        <h3>ارسال پیام مستقیم</h3>
+        <form action="{{ url_for('contact') }}" method="post">
+          <div class="form-group"><label>نام</label><input type="text" class="form-control" required /></div>
+          <div class="form-group"><label>شماره تماس</label><input type="text" class="form-control" required /></div>
+          <div class="form-group"><label>پیام</label><textarea rows="3" class="form-control" required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">ارسال پیام</button>
+        </form>
+      </div>
+    </div>
+  {% elif page_key == 'faq' %}
+    <div class="card">
+      <h1 style="margin-top:0;color:var(--navy-900);">پشتیبانی و سؤالات متداول</h1>
+      <h4>چطور مطمئن شوم قطعه با خودروی من سازگار است؟</h4>
+      <p>در صفحه هر محصول جدول خودروها و سال‌های ساخت سازگار درج شده است. همچنین می‌توانید با وارد کردن کد فنی OEM یا ثبت استعلام، از کارشناس فنی تأییدیه بگیرید.</p>
+      <h4>تفاوت قیمت خرده و همکاری چیست؟</h4>
+      <p>قیمت همکاری پس از ثبت‌نام تعمیرگاه یا فروشگاه لوازم یدکی و تأیید حساب توسط مدیر سیستم به صورت خودکار در تمامی صفحات نمایش داده می‌شود.</p>
+      <h4>اگر قطعه‌ای در سایت ناموجود باشد چطور تهیه کنم؟</h4>
+      <p>از دکمه «درخواست استعلام» در صفحه همان محصول یا منوی بالای سایت استفاده کنید تا وضعیت تأمین و پیش‌فاکتور برایتان ارسال شود.</p>
+    </div>
+  {% elif page_key == 'terms' %}
+    <div class="card">
+      <h1 style="margin-top:0;color:var(--navy-900);">قوانین و شرایط فروش یارا یدک</h1>
+      <p>ثبت سفارش به منزله پذیرش اصالت مشخص‌شده در صفحه محصول (اصلی Genuine / OEM / افترمارکت) است. قیمت‌های همکاری مختص حساب‌های تأییدشده صنفی بوده و سفارش‌های عمده با پیش‌فاکتور رسمی قابل تسویه هستند.</p>
+    </div>
+  {% elif page_key == 'shipping' %}
+    <div class="card">
+      <h1 style="margin-top:0;color:var(--navy-900);">شرایط ارسال و مرجوعی کالا</h1>
+      <ul>
+        <li><strong>تهران:</strong> ارسال با پیک سریع در همان روز کاری برای سفارش‌های ثبت‌شده تا ساعت ۱۵.</li>
+        <li><strong>سراسر کشور:</strong> ارسال از طریق تیپاکس، پست پیشتاز و باربری (ویژه سفارش‌های عمده و قطعات سنگین بدنه).</li>
+        <li><strong>مهلت مرجوعی:</strong> تا ۷ روز پس از تحویل به شرط سلامت بسته‌بندی، باز نشدن پلمپ قطعات برقی/واکیوم و عدم نصب روی خودرو.</li>
+      </ul>
+    </div>
+  {% elif page_key == 'warranty' %}
+    <div class="card">
+      <h1 style="margin-top:0;color:var(--navy-900);">ضمانت و اصالت کالا</h1>
+      <p>تمامی قطعات قبل از خروج از انبار از نظر کد فنی OEM، سلامت فیزیکی و هولوگرام کارخانه سازنده کنترل کیفی می‌شوند. نوع اصالت هر محصول به صورت شفاف (Genuine / OEM / افترمارکت درجه یک) درج شده است.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

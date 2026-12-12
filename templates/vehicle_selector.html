@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}انتخاب خودرو و یافتن قطعه | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--navy-900);">انتخاب پله‌ای خودرو: برند ← مدل ← سال ساخت ← سیستم خودرو</h2>
+    <p style="color:var(--text-muted);">با انتخاب دقیق مشخصات خودرو، تنها قطعاتی نمایش داده می‌شوند که در ماتریس سازگاری با خودروی شما تطبیق دارند.</p>
+    <form action="{{ url_for('vehicle_selector') }}" method="get" class="form-grid" style="grid-template-columns:repeat(4,1fr);align-items:end;">
+      <div class="form-group">
+        <label>۱. برند خودرو</label>
+        <select name="brand" class="form-control" data-brand-select>
+          <option value="">انتخاب برند...</option>
+          {% for b in nav_brands %}
+            <option value="{{ b }}" {% if selected.brand == b %}selected{% endif %}>{{ b }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>۲. مدل خودرو</label>
+        <select name="model" class="form-control" data-model-select>
+          <option value="">همه مدل‌ها</option>
+          {% for v in vehicles %}
+            <option value="{{ v.model }}" data-brand="{{ v.brand }}" {% if selected.model == v.model %}selected{% endif %}>{{ v.model }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>۳. سال ساخت</label>
+        <input type="number" name="year" class="form-control" value="{{ selected.year }}" placeholder="مثلاً 1397" />
+      </div>
+      <div class="form-group">
+        <label>۴. سیستم خودرو</label>
+        <select name="system" class="form-control">
+          <option value="">همه سیستم‌ها</option>
+          {% for s in nav_systems %}
+            <option value="{{ s.slug }}" {% if selected.system == s.slug %}selected{% endif %}>{{ s.name_fa }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="grid-column:1 / -1;">
+        <button type="submit" class="btn btn-primary">نمایش قطعات سازگار</button>
+      </div>
+    </form>
+  </div>
+
+  {% if results is not none %}
+    <div class="section-header">
+      <div>
+        <h2>نتیجه تطبیق خودرو ({{ results.total|fa_num }} قطعه)</h2>
+      </div>
+    </div>
+    {% if results['items'] %}
+      <div class="products-grid">
+        {% for p in results['items'] %}
+          {% include "_product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card">
+        <p>برای ترکیب انتخاب‌شده قطعه‌ای یافت نشد. می‌توانید از صفحه <a href="{{ url_for('inquiry') }}" style="color:var(--orange-600);font-weight:700;">درخواست استعلام</a> اقدام کنید.</p>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="systems-grid">
+      {% for v in vehicles %}
+        <a class="system-card" href="{{ url_for('vehicle_selector', brand=v.brand, model=v.model) }}">
+          <strong>{{ v.brand }} {{ v.model }}</strong>
+          <span>سال ساخت {{ v.year_from|fa_num }} تا {{ v.year_to|fa_num }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

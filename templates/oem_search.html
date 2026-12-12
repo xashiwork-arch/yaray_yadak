@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}موتور جستجوی تخصصی کد فنی OEM | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div class="card" style="border-top:4px solid var(--amber-500);">
+    <h1 style="margin-top:0;font-size:1.5rem;color:var(--navy-900);">موتور جستجوی تخصصی کد فنی (OEM / جایگزین / کد انبار)</h1>
+    <p style="color:var(--text-muted);">
+      کد کامل یا بخشی از شماره فنی را وارد کنید (حتی بدون خط تیره، با حروف کوچک یا دارای خطای تایپی جزئی). جستجوگر، کدهای جایگزین تأییدشده و خودروهای سازگار را نیز نمایش می‌دهد.
+    </p>
+    <form action="{{ url_for('oem_search') }}" method="get" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+      <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        class="form-control"
+        style="flex:1;min-width:240px;font-size:1rem;direction:ltr;text-align:left;"
+        placeholder="e.g. 1004010GG010 or 1004-010 GG010 or T11-3501075"
+      />
+      <button type="submit" class="btn btn-accent">جستجوی کد فنی</button>
+    </form>
+
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span style="font-size:0.84rem;color:var(--text-muted);">نمونه کدهای قابل آزمایش:</span>
+      {% for code, label in sample_codes %}
+        <a href="{{ url_for('oem_search', q=code) }}" class="code-badge" title="{{ label }}">{{ code }} ({{ label }})</a>
+      {% endfor %}
+      <a href="{{ url_for('oem_search', q='1004-010 gg010') }}" class="badge badge-warn">تست نوشتار متفاوت: 1004-010 gg010</a>
+    </div>
+  </div>
+
+  {% if results is not none %}
+    {% if results.suggestion %}
+      <div class="alert alert-info">
+        تطبیق هوشمند کد فنی: نتایج نزدیک برای «<strong>{{ results.suggestion }}</strong>» نمایش داده شد.
+      </div>
+    {% endif %}
+
+    {% if results['items'] %}
+      <div class="section-header">
+        <h2>نتایج جستجوی فنی ({{ results.total|fa_num }} مورد)</h2>
+      </div>
+      <div class="products-grid">
+        {% for p in results['items'] %}
+          {% include "_product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card">
+        <h3>این کد فنی در موجودی فعلی یافت نشد</h3>
+        <p>کد فنی یا تصویر قطعه را ارسال کنید تا کارشناسان فنی معادل‌یابی و استعلام قیمت انجام دهند.</p>
+        <a href="{{ url_for('inquiry', part=q) }}" class="btn btn-primary">ارسال کد برای استعلام و تطبیق فنی</a>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

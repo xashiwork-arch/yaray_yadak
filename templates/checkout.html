@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}تسویه حساب و ثبت سفارش | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div class="detail-grid" style="grid-template-columns:1.2fr 0.8fr;">
+    <div class="card">
+      <h2 style="margin-top:0;color:var(--navy-900);">اطلاعات گیرنده و ارسال سفارش</h2>
+      <form action="{{ url_for('checkout') }}" method="post">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نام و نام خانوادگی / نام واحد صنفی *</label>
+            <input type="text" name="customer_name" class="form-control" required value="{{ current_user.name if current_user else '' }}" />
+          </div>
+          <div class="form-group">
+            <label>شماره تماس *</label>
+            <input type="text" name="customer_phone" class="form-control" required value="{{ current_user.phone if current_user else '' }}" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>شهر *</label>
+            <input type="text" name="city" class="form-control" required value="{{ current_user.city if current_user else '' }}" placeholder="تهران / اصفهان / شیراز..." />
+          </div>
+          <div class="form-group">
+            <label>روش ارسال</label>
+            <select name="shipping_method" class="form-control">
+              <option value="پیک سریع تهران (همان‌روز)">پیک سریع تهران (همان‌روز)</option>
+              <option value="تیپاکس / پست پیشتاز">تیپاکس / پست پیشتاز</option>
+              <option value="باربری شهرستان (ویژه عمده)">باربری شهرستان (ویژه سفارش همکار)</option>
+              <option value="تحویل حضوری از انبار مرکزی">تحویل حضوری از انبار مرکزی</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>نشانی دقیق پستی *</label>
+          <textarea name="address" rows="3" class="form-control" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>یادداشت سفارش (مثلاً شماره شاسی جهت چک نهایی تطبیق)</label>
+          <input type="text" name="notes" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-accent btn-block">پرداخت اینترنتی (دمو) و ثبت نهایی سفارش</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>خلاصه فاکتور</h3>
+      {% for entry in items %}
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 0;font-size:0.88rem;">
+          <span>{{ entry.product.name_fa }} × {{ entry.qty|fa_num }}</span>
+          <strong>{{ entry.line_total|fa_price }} ت</strong>
+        </div>
+      {% endfor %}
+      <div style="margin-top:14px;font-size:1.15rem;font-weight:900;color:var(--navy-900);display:flex;justify-content:space-between;">
+        <span>مبلغ نهایی:</span>
+        <span>{{ total|fa_price }} تومان</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

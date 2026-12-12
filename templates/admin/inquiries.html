@@ -1,0 +1,46 @@
+{% extends "admin/layout.html" %}
+{% block title %}مدیریت استعلام‌ها و پیش‌فاکتورها | یارا یدک{% endblock %}
+
+{% block admin_content %}
+<div class="card">
+  <h3>بررسی درخواست‌های استعلام و صدور پیش‌فاکتور</h3>
+  {% for inq in inquiries %}
+    <div style="border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong>{{ inq.inquiry_code }}</strong> — {{ inq.requester_name }} ({{ inq.requester_phone }})
+          <span class="badge badge-navy">{{ inq.requester_type }}</span>
+          <span class="badge badge-warn">{{ inq.status }}</span>
+        </div>
+        <div style="font-size:0.84rem;color:var(--text-muted);">خودرو: {{ inq.vehicle_info or '—' }}</div>
+      </div>
+      <div style="margin:8px 0;font-size:0.9rem;">
+        <strong>درخواست:</strong> {{ inq.part_query }}
+        {% if inq.notes %}<br /><strong>توضیحات:</strong> {{ inq.notes }}{% endif %}
+        {% if inq.attachment_path %}<br /><a href="{{ inq.attachment_path }}" target="_blank" style="color:var(--orange-600);font-weight:700;">مشاهده تصویر پیوست‌شده</a>{% endif %}
+      </div>
+
+      <form action="{{ url_for('admin_inquiries') }}" method="post" class="form-grid" style="grid-template-columns:160px 160px 1fr 110px;align-items:end;background:#F8FAFC;padding:10px;border-radius:8px;">
+        <input type="hidden" name="inquiry_id" value="{{ inq.id }}" />
+        <div class="form-group" style="margin:0;">
+          <label>وضعیت</label>
+          <select name="status" class="form-control">
+            <option value="در انتظار بررسی" {% if inq.status == 'در انتظار بررسی' %}selected{% endif %}>در انتظار بررسی</option>
+            <option value="پاسخ داده شده" {% if inq.status == 'پاسخ داده شده' %}selected{% endif %}>پاسخ داده شده</option>
+            <option value="پیش‌فاکتور صادر شده" {% if inq.status == 'پیش‌فاکتور صادر شده' %}selected{% endif %}>پیش‌فاکتور صادر شده</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>مبلغ پیش‌فاکتور (تومان)</label>
+          <input type="number" name="quoted_total" value="{{ inq.quoted_total }}" class="form-control" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>پاسخ فنی / زمان تحویل</label>
+          <input type="text" name="admin_reply" value="{{ inq.admin_reply }}" class="form-control" placeholder="موجود در انبار واردات، تحویل ۴۸ ساعته..." />
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">ثبت پاسخ</button>
+      </form>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name_fa }} | {{ product.oem_code }} | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">
+    <a href="{{ url_for('index') }}">صفحه اصلی</a> /
+    <a href="{{ url_for('shop', system=product.system_slug) }}">{{ product.system_name_fa }}</a> /
+    <span>{{ product.name_fa }}</span>
+  </div>
+
+  <div class="detail-grid">
+    <!-- Left / Visual & Codes -->
+    <div class="card">
+      <div class="product-thumb" style="padding:24px;">
+        <img src="{{ product.image_url }}" alt="{{ product.name_fa }}" style="height:220px;" />
+      </div>
+      <table class="spec-table">
+        <tr><th>شناسه داخلی (SKU)</th><td style="direction:ltr;text-align:right;font-family:monospace;font-weight:700;">{{ product.sku }}</td></tr>
+        <tr><th>کد فنی OEM</th><td style="direction:ltr;text-align:right;font-family:monospace;font-weight:700;color:var(--navy-800);">{{ product.oem_code }}</td></tr>
+        <tr><th>کدهای جایگزین</th><td style="direction:ltr;text-align:right;font-family:monospace;">{{ product.alt_codes or '—' }}</td></tr>
+        <tr><th>کد داخلی انبار</th><td style="direction:ltr;text-align:right;font-family:monospace;">{{ product.warehouse_code }}</td></tr>
+        <tr><th>محل نگهداری انبار</th><td>{{ product.warehouse_location }}</td></tr>
+      </table>
+    </div>
+
+    <!-- Right / Info, Pricing, Compatibility -->
+    <div>
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="badge badge-navy">{{ product.system_name_fa }}</span>
+          <span class="badge badge-warn">{{ product.authenticity }}</span>
+          {% if product.stock_qty > 0 %}
+            <span class="badge badge-success">موجود در انبار: {{ product.stock_qty|fa_num }} عدد</span>
+          {% else %}
+            <span class="badge badge-danger">ناموجود فعلی — قابل استعلام فوری</span>
+          {% endif %}
+        </div>
+
+        <h1 style="margin:6px 0 4px;font-size:1.45rem;color:var(--navy-900);">{{ product.name_fa }}</h1>
+        <div style="direction:ltr;text-align:right;color:var(--text-light);font-size:0.9rem;margin-bottom:14px;">{{ product.name_en }} | {{ product.manufacturer }}</div>
+
+        <p style="font-size:0.94rem;color:var(--text-main);">{{ product.description_fa }}</p>
+
+        <!-- Pricing Box -->
+        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:16px;margin:16px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">قیمت خرده‌فروشی:</div>
+              <div style="font-size:1.45rem;font-weight:900;color:var(--navy-900);">{{ product.retail_price|fa_price }} تومان</div>
+            </div>
+            <div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">قیمت همکار (تعمیرگاه / فروشگاه):</div>
+              {% if can_see_wholesale %}
+                <div style="font-size:1.25rem;font-weight:800;color:var(--success);">{{ product.wholesale_price|fa_price }} تومان</div>
+                {% if product.wholesale_tier2_price %}
+                  <div style="font-size:0.78rem;color:var(--text-muted);">نرخ همکار سطح ۲: {{ product.wholesale_tier2_price|fa_price }} تومان</div>
+                {% endif %}
+              {% else %}
+                <div style="font-size:0.88rem;color:var(--warn);font-weight:600;">
+                  فقط پس از <a href="{{ url_for('register') }}?type=partner" style="text-decoration:underline;">تأیید حساب همکار</a> نمایش داده می‌شود
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+            {% if product.stock_qty > 0 %}
+              <form action="{{ url_for('cart_add') }}" method="post" style="display:flex;gap:8px;align-items:center;">
+                <input type="hidden" name="sku" value="{{ product.sku }}" />
+                <input type="number" name="qty" value="1" min="1" max="{{ product.stock_qty }}" class="form-control" style="width:84px;" />
+                <button type="submit" class="btn btn-primary">افزودن به سبد خرید</button>
+              </form>
+            {% endif %}
+            <a href="{{ url_for('inquiry', part=product.name_fa ~ ' (' ~ product.oem_code ~ ')') }}" class="btn btn-accent">
+              {% if product.stock_qty > 0 %}درخواست پیش‌فاکتور / استعلام عمده{% else %}استعلام تأمین و قیمت روز{% endif %}
+            </a>
+          </div>
+        </div>
+
+        <!-- Authenticity & Warranty -->
+        <div class="form-grid">
+          <div class="alert alert-info" style="margin:0;">
+            <strong>اصالت کالا ({{ product.authenticity }}):</strong><br />
+            {{ product.authenticity_note }}
+          </div>
+          <div class="alert alert-success" style="margin:0;">
+            <strong>ضمانت، تعویض و مرجوعی:</strong><br />
+            {{ product.warranty_terms }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Vehicle Compatibility Matrix -->
+      <div class="card">
+        <h3>خودروها و سال‌های ساخت سازگار (رکورد یکتا بدون تکرار)</h3>
+        {% if product.vehicles %}
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>برند</th>
+                  <th>مدل خودرو</th>
+                  <th>محدوده سال ساخت</th>
+                  <th>نکات تطبیق</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for v in product.vehicles %}
+                  <tr>
+                    <td><strong>{{ v.brand }}</strong></td>
+                    <td><a href="{{ url_for('shop', brand=v.brand, model=v.model) }}" style="color:var(--navy-800);font-weight:700;">{{ v.model }}</a></td>
+                    <td>{{ v.year_from|fa_num }} تا {{ v.year_to|fa_num }}</td>
+                    <td>{{ v.compatibility_note or 'تطبیق استاندارد فابریک' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p style="color:var(--text-muted);">تطبیق خودرویی ثبت نشده است.</p>
+        {% endif %}
+      </div>
+
+      {% if product.specs %}
+        <div class="card">
+          <h3>مشخصات فنی قطعه</h3>
+          <table class="spec-table">
+            {% for k, val in product.specs.items() %}
+              <tr><th>{{ k }}</th><td>{{ val }}</td></tr>
+            {% endfor %}
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Verified Alternatives -->
+  {% if product.alternatives %}
+    <div class="section" style="padding-bottom:0;">
+      <div class="section-header">
+        <div>
+          <h2>جایگزین‌های تأییدشده فنی برای این قطعه</h2>
+          <p>گزینه‌های قابل تطبیق بررسی‌شده توسط تیم فنی یارا یدک</p>
+        </div>
+      </div>
+      <div class="products-grid">
+        {% for p in product.alternatives %}
+          {% include "_product_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if related %}
+    <div class="section">
+      <div class="section-header">
+        <h2>سایر قطعات مرتبط در گروه {{ product.system_name_fa }}</h2>
+      </div>
+      <div class="products-grid">
+        {% for p in related %}
+          {% include "_product_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

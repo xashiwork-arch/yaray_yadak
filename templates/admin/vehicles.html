@@ -1,0 +1,34 @@
+{% extends "admin/layout.html" %}
+{% block title %}مدیریت خودروها | یارا یدک{% endblock %}
+
+{% block admin_content %}
+<div class="card">
+  <h3>افزودن برند و مدل خودرو جدید</h3>
+  <form action="{{ url_for('admin_vehicles') }}" method="post" class="form-grid" style="grid-template-columns:repeat(5,1fr);align-items:end;">
+    <div class="form-group"><label>برند</label><input type="text" name="brand" class="form-control" required placeholder="JAC" /></div>
+    <div class="form-group"><label>مدل</label><input type="text" name="model" class="form-control" required placeholder="K7" /></div>
+    <div class="form-group"><label>از سال</label><input type="number" name="year_from" class="form-control" value="1400" /></div>
+    <div class="form-group"><label>تا سال</label><input type="number" name="year_to" class="form-control" value="1404" /></div>
+    <div class="form-group"><button type="submit" class="btn btn-primary btn-block">ثبت خودرو</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <h3>لیست خودروهای ثبت‌شده و تعداد قطعات سازگار</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>برند</th><th>مدل</th><th>سال ساخت</th><th>تعداد قطعات متصل</th></tr></thead>
+      <tbody>
+        {% for v in vehicles %}
+          <tr>
+            <td><strong>{{ v.brand }}</strong></td>
+            <td>{{ v.model }}</td>
+            <td>{{ v.year_from|fa_num }} تا {{ v.year_to|fa_num }}</td>
+            <td><span class="badge badge-navy">{{ v.parts_count|fa_num }} قطعه</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

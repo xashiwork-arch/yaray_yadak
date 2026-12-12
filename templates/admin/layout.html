@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div style="padding:6px 10px 12px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:10px;">
+        <strong style="color:#F59E0B;">پنل مدیریت یارا یدک</strong>
+        <div style="font-size:0.75rem;color:#94A3B8;">مدیریت کاتالوگ +۳۰۰۰ قطعه</div>
+      </div>
+      <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">داشبورد و گزارش‌ها</a>
+      <a href="{{ url_for('admin_products') }}" class="{% if request.endpoint == 'admin_products' %}active{% endif %}">محصولات، کد فنی و انبار</a>
+      <a href="{{ url_for('admin_import') }}" class="{% if request.endpoint == 'admin_import' %}active{% endif %}">ورود گروهی Excel / CSV</a>
+      <a href="{{ url_for('admin_vehicles') }}" class="{% if request.endpoint == 'admin_vehicles' %}active{% endif %}">خودروها و سازگاری</a>
+      <a href="{{ url_for('admin_orders') }}" class="{% if request.endpoint == 'admin_orders' %}active{% endif %}">سفارش‌ها و مرجوعی</a>
+      <a href="{{ url_for('admin_inquiries') }}" class="{% if request.endpoint == 'admin_inquiries' %}active{% endif %}">استعلام‌ها و پیش‌فاکتور</a>
+      <a href="{{ url_for('admin_users') }}" class="{% if request.endpoint == 'admin_users' %}active{% endif %}">همکاران و سطح دسترسی</a>
+    </aside>
+
+    <div>
+      {% block admin_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

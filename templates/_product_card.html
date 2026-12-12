@@ -1,0 +1,54 @@
+<article class="product-card">
+  <div>
+    <a href="{{ url_for('product_detail', sku=p.sku) }}" class="product-thumb">
+      <img src="{{ p.image_url }}" alt="{{ p.name_fa }}" />
+    </a>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+      <span class="code-badge">{{ p.oem_code }}</span>
+      {% if p.stock_qty > 0 %}
+        <span class="badge badge-success">موجود ({{ p.stock_qty|fa_num }})</span>
+      {% else %}
+        <span class="badge badge-danger">ناموجود (استعلام)</span>
+      {% endif %}
+    </div>
+    <a href="{{ url_for('product_detail', sku=p.sku) }}">
+      <h3 class="product-title">{{ p.name_fa }}</h3>
+    </a>
+    <div class="product-en">{{ p.name_en }}</div>
+    <div style="font-size:0.78rem;color:#475569;margin-bottom:8px;">
+      <strong>{{ p.manufacturer }}</strong> | {{ p.authenticity }}
+    </div>
+    {% if p.vehicles %}
+      <div class="compat-chips">
+        {% for v in p.vehicles[:3] %}
+          <span class="compat-chip">{{ v.brand }} {{ v.model }}</span>
+        {% endfor %}
+        {% if p.vehicles|length > 3 %}
+          <span class="compat-chip">+{{ (p.vehicles|length - 3)|fa_num }} مدل</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="price-box">
+    <div class="price-retail">{{ p.retail_price|fa_price }} <span style="font-size:0.75rem;font-weight:500;">تومان (خرده)</span></div>
+    {% if can_see_wholesale %}
+      <div class="price-wholesale">نرخ همکار: {{ p.wholesale_price|fa_price }} تومان</div>
+    {% else %}
+      <div class="price-locked">نرخ همکاری پس از تأیید حساب همکار</div>
+    {% endif %}
+
+    <div class="product-actions">
+      {% if p.stock_qty > 0 %}
+        <form action="{{ url_for('cart_add') }}" method="post" style="flex:1;">
+          <input type="hidden" name="sku" value="{{ p.sku }}" />
+          <input type="hidden" name="qty" value="1" />
+          <button type="submit" class="btn btn-primary btn-sm btn-block">افزودن به سبد</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('inquiry', part=p.name_fa ~ ' (' ~ p.oem_code ~ ')') }}" class="btn btn-accent btn-sm btn-block">درخواست استعلام</a>
+      {% endif %}
+      <a href="{{ url_for('product_detail', sku=p.sku) }}" class="btn btn-outline btn-sm">جزئیات</a>
+    </div>
+  </div>
+</article>

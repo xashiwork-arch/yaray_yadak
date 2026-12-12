@@ -1,0 +1,116 @@
+{% extends "admin/layout.html" %}
+{% block title %}مدیریت محصولات و کد فنی | یارا یدک{% endblock %}
+
+{% block admin_content %}
+<div class="card">
+  <details>
+    <summary style="cursor:pointer;font-weight:800;color:var(--navy-900);font-size:1.05rem;">+ افزودن قطعه جدید (با اتصال هم‌زمان به چند خودرو بدون رکورد تکراری)</summary>
+    <form action="{{ url_for('admin_products') }}" method="post" style="margin-top:16px;">
+      <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="form-group"><label>شناسه محصول (SKU) *</label><input type="text" name="sku" class="form-control" required placeholder="YY-9901" /></div>
+        <div class="form-group"><label>کد فنی OEM *</label><input type="text" name="oem_code" class="form-control" required placeholder="1004010-NEW" /></div>
+        <div class="form-group"><label>کد داخلی انبار</label><input type="text" name="warehouse_code" class="form-control" placeholder="WH-A-99" /></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>نام فارسی قطعه *</label><input type="text" name="name_fa" class="form-control" required /></div>
+        <div class="form-group"><label>نام انگلیسی قطعه</label><input type="text" name="name_en" class="form-control" /></div>
+      </div>
+      <div class="form-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="form-group"><label>کدهای جایگزین (با ویرگول)</label><input type="text" name="alt_codes" class="form-control" /></div>
+        <div class="form-group">
+          <label>سیستم خودرو</label>
+          <select name="system_id" class="form-control">
+            {% for s in systems %}<option value="{{ s.id }}">{{ s.name_fa }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="form-group"><label>برند سازنده قطعه</label><input type="text" name="manufacturer" class="form-control" placeholder="JAC Genuine / Bosch" /></div>
+      </div>
+      <div class="form-grid" style="grid-template-columns:repeat(4,1fr);">
+        <div class="form-group">
+          <label>اصالت</label>
+          <select name="authenticity" class="form-control">
+            <option value="اصلی (Genuine)">اصلی (Genuine)</option>
+            <option value="OEM">OEM</option>
+            <option value="افترمارکت درجه یک">افترمارکت درجه یک</option>
+          </select>
+        </div>
+        <div class="form-group"><label>تعداد موجودی</label><input type="number" name="stock_qty" class="form-control" value="10" /></div>
+        <div class="form-group"><label>قیمت خرده (تومان)</label><input type="number" name="retail_price" class="form-control" value="1000000" /></div>
+        <div class="form-group"><label>قیمت همکاری (تومان)</label><input type="number" name="wholesale_price" class="form-control" value="850000" /></div>
+      </div>
+      <div class="form-group">
+        <label>اتصال قطعه به خودروهای سازگار (می‌توانید چند مدل را انتخاب کنید):</label>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#F8FAFC;padding:10px;border-radius:8px;border:1px solid var(--border);max-height:150px;overflow-y:auto;">
+          {% for v in vehicles %}
+            <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:0.82rem;margin:0;">
+              <input type="checkbox" name="vehicle_ids" value="{{ v.id }}" />
+              {{ v.brand }} {{ v.model }}
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>محل نگهداری در انبار</label><input type="text" name="warehouse_location" class="form-control" value="انبار مرکزی تهران" /></div>
+        <div class="form-group"><label>توضیحات فنی</label><input type="text" name="description_fa" class="form-control" /></div>
+      </div>
+      <button type="submit" class="btn btn-primary">ثبت قطعه در کاتالوگ</button>
+    </form>
+  </details>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+    <h3 style="margin:0;">فهرست محصولات و مدیریت سریع انبار و قیمت</h3>
+    <form action="{{ url_for('admin_products') }}" method="get" style="display:flex;gap:8px;">
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="جستجوی کد یا نام..." style="width:230px;" />
+      <button type="submit" class="btn btn-outline btn-sm">جستجو</button>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>SKU / کد OEM</th>
+          <th>نام قطعه</th>
+          <th>خودروهای سازگار</th>
+          <th>موجودی و قیمت خرده / همکار</th>
+          <th>حذف</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td>
+              <strong>{{ p.sku }}</strong><br />
+              <span class="code-badge">{{ p.oem_code }}</span>
+            </td>
+            <td>
+              <a href="{{ url_for('product_detail', sku=p.sku) }}" style="font-weight:700;color:var(--navy-900);">{{ p.name_fa }}</a><br />
+              <small style="color:var(--text-light);">{{ p.manufacturer }} | {{ p.authenticity }}</small>
+            </td>
+            <td>
+              {% for v in p.vehicles %}
+                <span class="compat-chip">{{ v.brand }} {{ v.model }}</span>
+              {% endfor %}
+            </td>
+            <td>
+              <form action="{{ url_for('admin_update_product_stock', product_id=p.id) }}" method="post" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                <input type="number" name="stock_qty" value="{{ p.stock_qty }}" class="form-control" style="width:65px;padding:4px;" title="موجودی" />
+                <input type="number" name="retail_price" value="{{ p.retail_price }}" class="form-control" style="width:105px;padding:4px;" title="قیمت خرده" />
+                <input type="number" name="wholesale_price" value="{{ p.wholesale_price }}" class="form-control" style="width:105px;padding:4px;" title="قیمت همکار" />
+                <button type="submit" class="btn btn-primary btn-sm">ذخیره</button>
+              </form>
+            </td>
+            <td>
+              <form action="{{ url_for('admin_delete_product', product_id=p.id) }}" method="post" onsubmit="return confirm('حذف این قطعه؟');">
+                <button type="submit" class="btn btn-danger btn-sm">حذف</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

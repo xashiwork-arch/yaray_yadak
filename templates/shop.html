@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}فروشگاه قطعات یدکی | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div class="section-header">
+    <div>
+      <h2>فروشگاه تخصصی قطعات یدکی</h2>
+      <p>نمایش {{ results.total|fa_num }} قطعه مطابق با فیلترهای انتخابی شما</p>
+    </div>
+    <a href="{{ url_for('inquiry', part=filters.q) }}" class="btn btn-accent btn-sm">قطعه مورد نظر نبود؟ ثبت استعلام با عکس یا کد</a>
+  </div>
+
+  {% if results.suggestion %}
+    <div class="alert alert-info">
+      {% if results.fuzzy_used %}
+        عبارت دقیق یافت نشد؛ نتایج نزدیک بر اساس اصلاح تایپی/شباهت کد فنی برای «<strong>{{ results.suggestion }}</strong>» نمایش داده شد.
+      {% else %}
+        اصلاح خودکار جستجو اعمال شد: «<strong>{{ results.suggestion }}</strong>»
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="shop-layout">
+    <!-- Filters Sidebar -->
+    <aside class="card">
+      <h3>فیلتر تخصصی قطعات</h3>
+      <form action="{{ url_for('shop') }}" method="get">
+        <div class="form-group">
+          <label>جستجو (کد OEM، کد جایگزین، نام)</label>
+          <input type="text" name="q" class="form-control" value="{{ filters.q }}" placeholder="مثلاً 1004010GG010 یا لنت" />
+        </div>
+        <div class="form-group">
+          <label>برند خودرو</label>
+          <select name="brand" class="form-control" data-brand-select>
+            <option value="">همه برندها</option>
+            {% for b in nav_brands %}
+              <option value="{{ b }}" {% if filters.brand == b %}selected{% endif %}>{{ b }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>مدل خودرو</label>
+          <select name="model" class="form-control" data-model-select>
+            <option value="">همه مدل‌ها</option>
+            {% for v in vehicles %}
+              <option value="{{ v.model }}" data-brand="{{ v.brand }}" {% if filters.model == v.model %}selected{% endif %}>{{ v.model }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>سال ساخت</label>
+          <input type="number" name="year" class="form-control" value="{{ filters.year }}" placeholder="مثلاً 1397" />
+        </div>
+        <div class="form-group">
+          <label>سیستم خودرو</label>
+          <select name="system" class="form-control">
+            <option value="">همه سیستم‌ها</option>
+            {% for s in nav_systems %}
+              <option value="{{ s.slug }}" {% if filters.system == s.slug %}selected{% endif %}>{{ s.name_fa }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>نوع و اصالت</label>
+          <select name="authenticity" class="form-control">
+            <option value="">همه انواع</option>
+            <option value="اصلی (Genuine)" {% if filters.authenticity == 'اصلی (Genuine)' %}selected{% endif %}>اصلی (Genuine)</option>
+            <option value="OEM" {% if filters.authenticity == 'OEM' %}selected{% endif %}>OEM</option>
+            <option value="افترمارکت درجه یک" {% if filters.authenticity == 'افترمارکت درجه یک' %}selected{% endif %}>افترمارکت درجه یک</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>مرتب‌سازی</label>
+          <select name="sort" class="form-control">
+            <option value="relevance" {% if filters.sort == 'relevance' %}selected{% endif %}>مرتبط‌ترین</option>
+            <option value="price_asc" {% if filters.sort == 'price_asc' %}selected{% endif %}>ارزان‌ترین</option>
+            <option value="price_desc" {% if filters.sort == 'price_desc' %}selected{% endif %}>گران‌ترین</option>
+            <option value="stock" {% if filters.sort == 'stock' %}selected{% endif %}>بیشترین موجودی</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+            <input type="checkbox" name="in_stock" value="1" {% if filters.in_stock %}checked{% endif %} />
+            فقط کالاهای موجود در انبار
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">اعمال فیلتر</button>
+        <a href="{{ url_for('shop') }}" class="btn btn-outline btn-block" style="margin-top:8px;">پاک‌کردن فیلترها</a>
+      </form>
+    </aside>
+
+    <!-- Results Grid -->
+    <div>
+      {% if results['items'] %}
+        <div class="products-grid" style="grid-template-columns:repeat(3,1fr);">
+          {% for p in results['items'] %}
+            {% include "_product_card.html" %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="card" style="text-align:center;padding:40px;">
+          <h3>هیچ قطعه‌ای با این مشخصات یافت نشد</h3>
+          <p style="color:var(--text-muted);">می‌توانید کد فنی، نام قطعه یا تصویر قطعه را برای کارشناسان یارا یدک ارسال کنید تا فوراً تأمین و قیمت‌گذاری شود.</p>
+          <a href="{{ url_for('inquiry', part=filters.q, vehicle=(filters.brand ~ ' ' ~ filters.model)|trim) }}" class="btn btn-accent">ثبت درخواست استعلام قیمت</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

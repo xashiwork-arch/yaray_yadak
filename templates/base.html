@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}یارا یدک | فروشگاه تخصصی قطعات یدکی خودرو{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Demo Role Switcher Strip -->
+  <div class="demo-strip">
+    <div class="container demo-strip-inner">
+      <div>
+        <strong>حالت پیش‌نمایش دمو:</strong>
+        {% if current_user %}
+          کاربر فعال: <strong>{{ current_user.name }}</strong>
+          {% if current_user.role == 'partner' %}
+            <span class="badge {% if current_user.partner_status == 'approved' %}badge-success{% else %}badge-warn{% endif %}">
+              همکار ({{ 'تأییدشده - نمایش قیمت عمده' if current_user.partner_status == 'approved' else 'در انتظار تأیید مدیر' }})
+            </span>
+          {% elif current_user.role == 'admin' %}
+            <span class="badge badge-navy">مدیر سیستم</span>
+          {% else %}
+            <span class="badge badge-navy">مشتری عادی (قیمت خرده)</span>
+          {% endif %}
+        {% else %}
+          مهمان (قیمت خرده‌فروشی نمایش داده می‌شود)
+        {% endif %}
+      </div>
+      <div class="demo-actions">
+        <span>تغییر سریع نقش:</span>
+        <form action="{{ url_for('demo_login', role='customer') }}" method="post" style="display:inline;">
+          <button type="submit" class="demo-btn {% if current_user and current_user.role == 'customer' %}active{% endif %}">مشتری عادی</button>
+        </form>
+        <form action="{{ url_for('demo_login', role='partner') }}" method="post" style="display:inline;">
+          <button type="submit" class="demo-btn {% if current_user and current_user.role == 'partner' and current_user.partner_status == 'approved' %}active{% endif %}">همکار تأییدشده</button>
+        </form>
+        <form action="{{ url_for('demo_login', role='pending') }}" method="post" style="display:inline;">
+          <button type="submit" class="demo-btn {% if current_user and current_user.role == 'partner' and current_user.partner_status == 'pending' %}active{% endif %}">همکار در انتظار تأیید</button>
+        </form>
+        <form action="{{ url_for('demo_login', role='admin') }}" method="post" style="display:inline;">
+          <button type="submit" class="demo-btn {% if current_user and current_user.role == 'admin' %}active{% endif %}">پنل مدیر</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>تضمین اصالت قطعات جک، لیفان، ام‌وی‌ام، چری، جیلی و برلیانس | فروش خرده و عمده</div>
+      <div class="topbar-links">
+        <a href="{{ url_for('intro_brochure') }}" style="color:#F59E0B;font-weight:700;">فایل معرفی و نقشه راه (PDF)</a>
+        <a href="{{ url_for('warranty') }}">ضمانت و اصالت کالا</a>
+        <a href="{{ url_for('shipping_returns') }}">شرایط ارسال و مرجوعی</a>
+        <a href="{{ url_for('faq') }}">پشتیبانی و سؤالات متداول</a>
+        <span>پشتیبانی فنی: ۰۲۱-۸۸۰۰۴۳۲۱</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="{{ url_for('index') }}" class="brand-logo">
+        <div class="brand-mark">ی</div>
+        <div class="brand-text">
+          <strong>یارا یدک</strong>
+          <span>YARA YADAK AUTO PARTS</span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <form action="{{ url_for('shop') }}" method="get">
+          <input
+            id="headerSearchInput"
+            type="text"
+            name="q"
+            value="{{ request.args.get('q', '') }}"
+            placeholder="جستجو با کد فنی OEM، کد جایگزین، نام فارسی یا انگلیسی قطعه..."
+            autocomplete="off"
+          />
+          <button type="submit">جستجو</button>
+        </form>
+        <div id="headerSearchDropdown" class="search-dropdown"></div>
+      </div>
+
+      <div class="header-actions">
+        {% if current_user and current_user.role == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}" class="btn-header btn-header-accent">پنل مدیریت</a>
+        {% endif %}
+        {% if current_user %}
+          <a href="{{ url_for('account') }}" class="btn-header">حساب کاربری</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn-header">ورود / ثبت‌نام</a>
+        {% endif %}
+        <a href="{{ url_for('cart_view') }}" class="btn-header btn-header-accent">
+          سبد خرید
+          <span class="cart-pill">{{ cart_count|fa_num }}</span>
+        </a>
+        <button id="navToggle" type="button" class="nav-toggle">منو ☰</button>
+      </div>
+    </div>
+
+    <!-- Main Menu (9 Items from PDF Site Map) -->
+    <nav id="mainNav" class="main-nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">صفحه اصلی</a></li>
+          <li><a href="{{ url_for('shop') }}" class="{% if request.endpoint == 'shop' %}active{% endif %}">فروشگاه قطعات یدکی</a></li>
+          <li><a href="{{ url_for('vehicle_selector') }}" class="{% if request.endpoint == 'vehicle_selector' %}active{% endif %}">انتخاب خودرو</a></li>
+          <li><a href="{{ url_for('oem_search') }}" class="{% if request.endpoint == 'oem_search' %}active{% endif %}">جستجوی کد فنی</a></li>
+          <li><a href="{{ url_for('inquiry') }}" class="{% if request.endpoint == 'inquiry' %}active{% endif %}">درخواست استعلام</a></li>
+          <li><a href="{{ url_for('partner_landing') }}" class="{% if request.endpoint == 'partner_landing' %}active{% endif %}">همکاری با ما</a></li>
+          <li><a href="{{ url_for('articles_list') }}" class="{% if request.endpoint in ('articles_list', 'article_detail') %}active{% endif %}">مقالات و آموزش‌ها</a></li>
+          <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">درباره ما</a></li>
+          <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">تماس با ما</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container flash-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>فروشگاه تخصصی یارا یدک</h4>
+          <p style="font-size:0.86rem;line-height:1.8;color:#94A3B8;">
+            تأمین و توزیع تخصصی قطعات یدکی خودروهای جک، لیفان، ام‌وی‌ام، چری، جیلی و برلیانس برای مصرف‌کنندگان نهایی، تعمیرگاه‌ها و فروشگاه‌های سراسر کشور.
+          </p>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="{{ url_for('shop') }}">فروشگاه قطعات یدکی</a></li>
+            <li><a href="{{ url_for('vehicle_selector') }}">انتخاب خودرو و مدل</a></li>
+            <li><a href="{{ url_for('oem_search') }}">جستجوی کد فنی OEM</a></li>
+            <li><a href="{{ url_for('inquiry') }}">درخواست استعلام و پیش‌فاکتور</a></li>
+            <li><a href="{{ url_for('partner_landing') }}">پنل همکاران و تعمیرگاه‌ها</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>خدمات مشتریان</h4>
+          <ul>
+            <li><a href="{{ url_for('account') }}">پنل مشتری و پیگیری سفارش</a></li>
+            <li><a href="{{ url_for('faq') }}">پشتیبانی و سؤالات متداول</a></li>
+            <li><a href="{{ url_for('terms') }}">قوانین و شرایط فروش</a></li>
+            <li><a href="{{ url_for('shipping_returns') }}">شرایط ارسال و مرجوعی</a></li>
+            <li><a href="{{ url_for('warranty') }}">ضمانت و اصالت کالا</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ارتباط با انبار مرکزی</h4>
+          <ul>
+            <li>تهران، خیابان چراغ‌برق، مجتمع تجاری یارا یدک</li>
+            <li>تلفن فروش: ۰۲۱-۸۸۰۰۴۳۲۱</li>
+            <li>واحد همکاران: ۰۲۱-۸۸۰۰۴۳۲۲</li>
+            <li>ساعت کاری: شنبه تا پنج‌شنبه ۹ تا ۱۸</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ۱۴۰۵ فروشگاه اینترنتی تخصصی قطعات یدکی یارا یدک — نسخه دمو پیاده‌سازی‌شده</span>
+        <span>ساختار یکتای کاتالوگ + پشتیبانی از +۳۰۰۰ قطعه</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

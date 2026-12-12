@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}درخواست استعلام قیمت و تأمین قطعه | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div class="detail-grid" style="grid-template-columns:1.2fr 0.8fr;">
+    <div class="card" style="border-top:4px solid var(--amber-500);">
+      <h1 style="margin-top:0;font-size:1.4rem;color:var(--navy-900);">ثبت درخواست استعلام قیمت / پیش‌فاکتور</h1>
+      <p style="color:var(--text-muted);">
+        مناسب کالاهای ناموجود، استعلام فهرست چند قطعه برای تعمیرگاه‌ها، یا شناسایی قطعه با ارسال تصویر و مشخصات خودرو.
+      </p>
+
+      {% if submitted_code %}
+        <div class="alert alert-success">
+          کد پیگیری استعلام شما: <strong>{{ submitted_code }}</strong> — کارشناسان یارا یدک پس از بررسی با شما تماس می‌گیرند.
+        </div>
+      {% endif %}
+
+      <form action="{{ url_for('inquiry') }}" method="post" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نام و نام خانوادگی / نام تعمیرگاه *</label>
+            <input type="text" name="requester_name" class="form-control" required value="{{ current_user.name if current_user else '' }}" />
+          </div>
+          <div class="form-group">
+            <label>شماره تماس *</label>
+            <input type="text" name="requester_phone" class="form-control" required value="{{ current_user.phone if current_user else '' }}" placeholder="0912..." />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نوع درخواست</label>
+            <select name="inquiry_mode" class="form-control">
+              <option value="تکی">استعلام قطعه تکی / ناموجود</option>
+              <option value="لیست چند قطعه (همکار)">ارسال فهرست چند قطعه (تعمیرگاه/فروشگاه)</option>
+              <option value="شناسایی با تصویر">شناسایی قطعه با تصویر و مشخصات خودرو</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>مشخصات خودرو (برند، مدل، سال، دنده/اتومات)</label>
+            <input type="text" name="vehicle_info" class="form-control" value="{{ prefill_vehicle }}" placeholder="مثلاً جک S5 اتوماتیک ۱۳۹۸" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>نام یا کد فنی قطعه</label>
+          <input type="text" name="part_query" class="form-control" value="{{ prefill_part }}" placeholder="مثلاً ساعت گیربکس یا 1700010U8520" />
+        </div>
+
+        <div class="form-group">
+          <label>فهرست چند قطعه (هر خط یک قطعه همراه با تعداد - ویژه همکاران)</label>
+          <textarea name="bulk_list" rows="4" class="form-control" placeholder="لنت جلو جک S5 - ۴ دست&#10;فیلتر روغن جک S3 - ۱۰ عدد&#10;کیت تایم اصلی - ۲ عدد"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>آپلود تصویر قطعه یا برگ فنی (اختیاری - png, jpg, webp)</label>
+          <input type="file" name="part_photo" accept=".png,.jpg,.jpeg,.webp" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label>توضیحات تکمیلی</label>
+          <textarea name="notes" rows="2" class="form-control" placeholder="اولویت اصالت (اصلی یا جایگزین)، شهر مقصد، نیاز به پیش‌فاکتور رسمی..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">ثبت درخواست استعلام</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>مزایای استعلام در یارا یدک</h3>
+        <ul style="padding-right:18px;font-size:0.9rem;line-height:2;color:var(--text-muted);">
+          <li>استعلام هم‌زمان قطعات اصلی (Genuine)، OEM و جایگزین‌های معتبر</li>
+          <li>پاسخ‌گویی فنی بر اساس تطبیق پارت‌نامبر و سال ساخت خودرو</li>
+          <li>صدور پیش‌فاکتور رسمی برای تعمیرگاه‌ها و فروشگاه‌های همکار</li>
+          <li>امکان پیگیری وضعیت و مشاهده پاسخ مدیر در پنل کاربری</li>
+        </ul>
+      </div>
+      <div class="card" style="background:#0F2942;color:#FFFFFF;">
+        <h3 style="color:#F59E0B;">پشتیبانی فوری واحد فنی</h3>
+        <p style="font-size:0.88rem;color:#CBD5E1;">برای استعلام‌های فوری قطعات خاص و سفارشی می‌توانید با شماره زیر نیز تماس بگیرید:</p>
+        <div style="font-size:1.25rem;font-weight:800;">۰۲۱-۸۸۰۰۴۳۲۱</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

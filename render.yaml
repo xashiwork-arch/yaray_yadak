@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: yara-yadak
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /healthz
+    envVars:
+      - key: YARA_SECRET_KEY
+        generateValue: true
+      - key: YARA_DATA_DIR
+        value: /tmp/yara-data
+      - key: PYTHON_VERSION
+        value: "3.12.8"

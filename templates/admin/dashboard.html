@@ -1,0 +1,66 @@
+{% extends "admin/layout.html" %}
+{% block title %}داشبورد مدیریت | یارا یدک{% endblock %}
+
+{% block admin_content %}
+<div class="kpi-grid">
+  <div class="kpi-card"><span>کل رکوردهای یکتای قطعات</span><strong>{{ stats.products_count|fa_num }}</strong></div>
+  <div class="kpi-card"><span>کالاهای ناموجود (نیازمند تأمین)</span><strong>{{ stats.out_of_stock_count|fa_num }}</strong></div>
+  <div class="kpi-card"><span>سفارش‌های ثبت‌شده</span><strong>{{ stats.orders_count|fa_num }}</strong></div>
+  <div class="kpi-card"><span>مجموع فروش</span><strong style="font-size:1.15rem;">{{ stats.sales_total|fa_price }} ت</strong></div>
+</div>
+
+<div class="detail-grid" style="grid-template-columns:1fr 1fr;">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;">وضعیت عملیاتی سریع</h3>
+    </div>
+    <ul style="padding-right:18px;font-size:0.9rem;line-height:2;">
+      <li>استعلام‌های در انتظار بررسی: <strong>{{ stats.pending_inquiries|fa_num }}</strong> (<a href="{{ url_for('admin_inquiries') }}" style="color:var(--orange-600);">پاسخ‌گویی</a>)</li>
+      <li>همکاران در انتظار تأیید حساب: <strong>{{ stats.pending_partners|fa_num }}</strong> (<a href="{{ url_for('admin_users') }}" style="color:var(--orange-600);">بررسی و تأیید</a>)</li>
+      <li>مدل‌های خودروی ثبت‌شده: <strong>{{ stats.vehicles_count|fa_num }}</strong></li>
+    </ul>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <a href="{{ url_for('admin_import') }}" class="btn btn-accent btn-sm">ورود گروهی Excel / CSV</a>
+      <a href="{{ url_for('admin_products') }}" class="btn btn-primary btn-sm">افزودن قطعه جدید</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>هشدار موجودی انبار</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>قطعه</th><th>کد OEM</th><th>موجودی</th></tr></thead>
+        <tbody>
+          {% for p in low_stock %}
+            <tr>
+              <td>{{ p.name_fa }}</td>
+              <td><span class="code-badge">{{ p.oem_code }}</span></td>
+              <td><span class="badge {% if p.stock_qty == 0 %}badge-danger{% else %}badge-warn{% endif %}">{{ p.stock_qty|fa_num }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>آخرین سفارش‌ها</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>کد سفارش</th><th>مشتری</th><th>نوع قیمت</th><th>مبلغ کل</th><th>وضعیت</th></tr></thead>
+      <tbody>
+        {% for o in recent_orders %}
+          <tr>
+            <td><strong>{{ o.order_code }}</strong></td>
+            <td>{{ o.customer_name }} ({{ o.city }})</td>
+            <td>{{ 'همکار' if o.pricing_mode == 'wholesale' else 'خرده' }}</td>
+            <td>{{ o.total_amount|fa_price }} ت</td>
+            <td><span class="badge badge-navy">{{ o.order_status }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

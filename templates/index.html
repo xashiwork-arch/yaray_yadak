@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}یارا یدک | فروشگاه اینترنتی تخصصی قطعات یدکی خودرو{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-badge">مرجع تخصصی فروش خرده و عمده قطعات خودرو</span>
+      <h1>قطعه دقیق خودرو را با کد فنی، نام قطعه یا مدل خودرو پیدا کنید</h1>
+      <p>
+        ساختار داده‌ی یکپارچه یارا یدک بدون رکورد تکراری: هر قطعه با کد OEM اصلی، کدهای جایگزین تأییدشده، فهرست خودروهای سازگار، موجودی انبار و نرخ خرده یا همکاری در دسترس شماست.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="{{ url_for('oem_search') }}" class="btn btn-accent">جستجوی تخصصی کد فنی OEM</a>
+        <a href="{{ url_for('inquiry') }}" class="btn btn-outline" style="background:transparent;color:#FFF;border-color:rgba(255,255,255,0.35);">استعلام قطعه / لیست عمده</a>
+        <a href="{{ url_for('partner_landing') }}" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#FFF;border-color:rgba(255,255,255,0.2);">ثبت‌نام تعمیرگاه و همکار</a>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="hero-kpi">
+          <strong>{{ total_products|fa_num }} رکورد پایه (+۳۰۰۰ ظرفیتی)</strong>
+          <span>هر قطعه یک رکورد بدون تکرار</span>
+        </div>
+        <div class="hero-kpi">
+          <strong>{{ total_vehicles|fa_num }} مدل خودرو</strong>
+          <span>جک، لیفان، ام‌وی‌ام، چری، جیلی، برلیانس</span>
+        </div>
+        <div class="hero-kpi">
+          <strong>خرده و عمده (B2B)</strong>
+          <span>خرید آنلاین + صدور پیش‌فاکتور</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehicle Finder Widget -->
+    <div class="finder-card">
+      <h2>انتخاب سریع خودرو (پیدا کردن قطعات سازگار)</h2>
+      <p>برند، مدل و سیستم خودرو را انتخاب کنید تا فقط قطعات تطبیق‌یافته نمایش داده شوند.</p>
+      <form action="{{ url_for('shop') }}" method="get">
+        <div class="form-group">
+          <label>برند خودرو</label>
+          <select name="brand" class="form-control" data-brand-select>
+            <option value="">همه برندها</option>
+            {% for b in nav_brands %}
+              <option value="{{ b }}">{{ b }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>مدل خودرو</label>
+            <select name="model" class="form-control" data-model-select>
+              <option value="">همه مدل‌ها</option>
+              {% for v in vehicles %}
+                <option value="{{ v.model }}" data-brand="{{ v.brand }}">{{ v.model }} ({{ v.year_from|fa_num }}-{{ v.year_to|fa_num }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>سال ساخت (اختیاری)</label>
+            <input type="number" name="year" class="form-control" placeholder="مثلاً 1398" min="1385" max="1405" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>سیستم خودرو</label>
+          <select name="system" class="form-control">
+            <option value="">همه سیستم‌ها (موتور، ترمز، جلوبندی...)</option>
+            {% for s in nav_systems %}
+              <option value="{{ s.slug }}">{{ s.name_fa }} ({{ s.name_en }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">نمایش قطعات سازگار</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Brands Directory -->
+<section class="section" style="padding-bottom:10px;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>دسته‌بندی بر اساس برند خودرو</h2>
+        <p>مسیر اول دسترسی سریع به قطعات خودروهای چینی و مونتاژی</p>
+      </div>
+      <a href="{{ url_for('vehicle_selector') }}" class="btn btn-outline btn-sm">مشاهده همه مدل‌ها ←</a>
+    </div>
+    <div class="brand-row">
+      {% for b in nav_brands %}
+        <a class="brand-tile" href="{{ url_for('shop', brand=b) }}">
+          <strong>{{ b }}</strong>
+          <span>مشاهده قطعات ←</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 10 Vehicle Systems -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>دسته‌بندی بر اساس سیستم خودرو (۱۰ گروه تخصصی)</h2>
+        <p>مسیر دوم یافتن قطعه از موتور و گیربکس تا جلوبندی، برق و بدنه</p>
+      </div>
+    </div>
+    <div class="systems-grid">
+      {% for s in nav_systems %}
+        <a class="system-card" href="{{ url_for('shop', system=s.slug) }}">
+          <strong>{{ s.name_fa }}</strong>
+          <span>{{ s.sample_parts }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured Parts -->
+<section class="section" style="background:#FFFFFF;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>قطعات منتخب و پرفروش یارا یدک</h2>
+        <p>مشخصات کامل فنی، کد OEM، کدهای جایگزین و سازگاری خودرویی</p>
+      </div>
+      <a href="{{ url_for('shop') }}" class="btn btn-primary btn-sm">ورود به فروشگاه کامل</a>
+    </div>
+    <div class="products-grid">
+      {% for p in featured %}
+        {% include "_product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- B2B & Inquiry Banner -->
+<section class="section">
+  <div class="container">
+    <div class="card" style="background:linear-gradient(110deg,#0F2942,#163A5F);color:#FFFFFF;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;">
+      <div>
+        <span class="badge badge-warn" style="margin-bottom:8px;">ویژه تعمیرگاه‌ها و فروشگاه‌های لوازم یدکی</span>
+        <h3 style="color:#FFFFFF;font-size:1.3rem;margin-bottom:8px;">پنل همکاری یارا یدک: قیمت عمده، ارسال لیست قطعات و پیش‌فاکتور رسمی</h3>
+        <p style="color:#CBD5E1;font-size:0.9rem;margin:0;">
+          پس از ثبت مشخصات فروشگاه یا تعمیرگاه و تأیید حساب توسط مدیر، قیمت‌های همکاری روی تمام محصولات نمایش داده می‌شود و می‌توانید فهرست چند قطعه را برای استعلام یکجا ارسال کنید.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <a href="{{ url_for('register') }}?type=partner" class="btn btn-accent">ثبت‌نام همکار جدید</a>
+        <a href="{{ url_for('inquiry') }}" class="btn btn-outline" style="background:transparent;color:#FFF;border-color:rgba(255,255,255,0.4);">ارسال فهرست استعلام</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Articles -->
+<section class="section" style="padding-top:10px;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>مقالات و آموزش‌های فنی</h2>
+        <p>راهنمای تشخیص قطعات اصلی، سرویس دوره‌ای و تطبیق فنی</p>
+      </div>
+      <a href="{{ url_for('articles_list') }}" class="btn btn-outline btn-sm">همه مقالات</a>
+    </div>
+    <div class="products-grid" style="grid-template-columns:repeat(3,1fr);">
+      {% for art in articles %}
+        <article class="card" style="margin:0;">
+          <span class="badge badge-navy">{{ art.category }}</span>
+          <h3 style="font-size:1rem;margin:10px 0 8px;">{{ art.title }}</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);">{{ art.summary }}</p>
+          <a href="{{ url_for('article_detail', slug=art.slug) }}" style="color:var(--navy-800);font-weight:700;font-size:0.86rem;">مطالعه مقاله ({{ art.read_time }}) ←</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

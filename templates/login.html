@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}ورود به حساب کاربری | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section" style="max-width:720px;">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--navy-900);">ورود به حساب مشتری یا همکار</h2>
+    <form action="{{ url_for('login') }}" method="post">
+      <div class="form-group">
+        <label>شماره همراه</label>
+        <input type="text" name="phone" class="form-control" required placeholder="0912..." />
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" name="password" class="form-control" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">ورود به حساب</button>
+    </form>
+    <p style="margin-top:14px;font-size:0.88rem;">
+      حساب کاربری ندارید؟
+      <a href="{{ url_for('register') }}" style="color:var(--navy-800);font-weight:700;">ثبت‌نام مشتری عادی</a> یا
+      <a href="{{ url_for('register') }}?type=partner" style="color:var(--orange-600);font-weight:700;">ثبت‌نام همکار (تعمیرگاه/فروشگاه)</a>
+    </p>
+  </div>
+
+  <div class="card" style="background:#FFFBEB;border-color:#FDE68A;">
+    <h3 style="margin-top:0;color:#92400E;">حساب‌های آزمایشی آماده (ورود با یک کلیک)</h3>
+    <div class="form-grid">
+      <form action="{{ url_for('demo_login', role='customer') }}" method="post">
+        <button type="submit" class="btn btn-outline btn-block">ورود به عنوان مشتری عادی<br /><small>(قیمت خرده‌فروشی)</small></button>
+      </form>
+      <form action="{{ url_for('demo_login', role='partner') }}" method="post">
+        <button type="submit" class="btn btn-accent btn-block">ورود به عنوان همکار تأییدشده<br /><small>(مشاهده قیمت همکاری و سوابق)</small></button>
+      </form>
+      <form action="{{ url_for('demo_login', role='pending') }}" method="post">
+        <button type="submit" class="btn btn-outline btn-block">ورود همکار در انتظار تأیید<br /><small>(عدم نمایش نرخ همکار تا تأیید)</small></button>
+      </form>
+      <form action="{{ url_for('demo_login', role='admin') }}" method="post">
+        <button type="submit" class="btn btn-primary btn-block">ورود به پنل مدیریت سایت<br /><small>(محصولات، اکسل، تأیید همکاران)</small></button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

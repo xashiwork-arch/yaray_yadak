@@ -1,0 +1,16 @@
+{
+  "app": "yara-yadak",
+  "platform": "python",
+  "port": 8000,
+  "python": {
+    "version": "3.12",
+    "mirror": true,
+    "timezone": "Asia/Tehran"
+  },
+  "disks": [
+    {
+      "name": "yara-data",
+      "mountTo": "data/"
+    }
+  ]
+}

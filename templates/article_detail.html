@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | یارا یدک{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:840px;">
+  <div class="card">
+    <span class="badge badge-navy">{{ article.category }}</span>
+    <h1 style="color:var(--navy-900);margin:10px 0 6px;font-size:1.5rem;">{{ article.title }}</h1>
+    <div style="font-size:0.82rem;color:var(--text-light);margin-bottom:18px;">زمان مطالعه: {{ article.read_time }}</div>
+    <p style="font-size:1rem;line-height:2;color:var(--text-main);">{{ article.content }}</p>
+    <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+    <a href="{{ url_for('shop') }}" class="btn btn-primary btn-sm">جستجوی قطعات مرتبط در فروشگاه</a>
+    <a href="{{ url_for('articles_list') }}" class="btn btn-outline btn-sm">بازگشت به مقالات</a>
+  </div>
+</div>
+{% endblock %}

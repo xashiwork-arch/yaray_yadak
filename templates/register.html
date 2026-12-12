@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}ثبت‌نام مشتری و همکار | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section" style="max-width:700px;">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--navy-900);">ثبت‌نام در فروشگاه تخصصی یارا یدک</h2>
+    <form action="{{ url_for('register') }}" method="post">
+      <div class="form-group">
+        <label>نوع حساب کاربری</label>
+        <select name="account_type" id="accountTypeSelect" class="form-control">
+          <option value="customer" {% if request.args.get('type') != 'partner' %}selected{% endif %}>مشتری عادی (مصرف‌کننده نهایی)</option>
+          <option value="partner" {% if request.args.get('type') == 'partner' %}selected{% endif %}>مشتری همکار (تعمیرگاه، مکانیکی، فروشگاه لوازم یدکی)</option>
+        </select>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>نام و نام خانوادگی *</label>
+          <input type="text" name="name" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>شماره همراه *</label>
+          <input type="text" name="phone" class="form-control" required placeholder="0912..." />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ایمیل (اختیاری)</label>
+          <input type="email" name="email" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>رمز عبور *</label>
+          <input type="password" name="password" class="form-control" required />
+        </div>
+      </div>
+
+      <div id="partnerFields" style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;">
+        <strong style="display:block;margin-bottom:10px;color:var(--navy-900);">مشخصات صنفی همکار (جهت تأیید مدیر و فعال‌سازی نرخ همکاری)</strong>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نام فروشگاه یا تعمیرگاه</label>
+            <input type="text" name="shop_name" class="form-control" placeholder="مثلاً تعمیرگاه تخصصی پارس" />
+          </div>
+          <div class="form-group">
+            <label>شهر</label>
+            <input type="text" name="city" class="form-control" placeholder="تهران / مشهد / ..." />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>زمینه فعالیت</label>
+          <input type="text" name="activity_field" class="form-control" placeholder="مثلاً جلوبندی و موتور خودروهای چینی" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">تکمیل ثبت‌نام</button>
+    </form>
+  </div>
+</div>
+<script>
+  const sel = document.getElementById('accountTypeSelect');
+  const box = document.getElementById('partnerFields');
+  const sync = () => { box.style.display = sel.value === 'partner' ? 'block' : 'none'; };
+  sel.addEventListener('change', sync);
+  sync();
+</script>
+{% endblock %}

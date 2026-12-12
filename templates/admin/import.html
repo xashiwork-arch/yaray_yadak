@@ -1,0 +1,50 @@
+{% extends "admin/layout.html" %}
+{% block title %}ورود گروهی اکسل و CSV | یارا یدک{% endblock %}
+
+{% block admin_content %}
+<div class="card">
+  <h2 style="margin-top:0;color:var(--navy-900);">ورود و به‌روزرسانی گروهی محصولات با Excel (.xlsx) و CSV</h2>
+  <p style="color:var(--text-muted);">
+    مطابق الزام سند اجرایی، برای مدیریت بیش از ۳۰۰۰ محصول می‌توانید فایل استاندارد اکسل یا CSV را بارگذاری کنید. سیستم به صورت خودکار <strong>کدهای تکراری (SKU و OEM)</strong> را کنترل کرده و در صورت انتخاب، رکوردهای موجود را به‌روزرسانی می‌کند.
+  </p>
+
+  <div style="display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;">
+    <a href="{{ url_for('admin_template_xlsx') }}" class="btn btn-outline btn-sm">دانلود قالب استاندارد Excel (.xlsx)</a>
+    <a href="{{ url_for('admin_template_csv') }}" class="btn btn-outline btn-sm">دانلود قالب استاندارد CSV (.csv)</a>
+  </div>
+
+  <form action="{{ url_for('admin_import') }}" method="post" enctype="multipart/form-data" style="background:#F8FAFC;padding:18px;border-radius:10px;border:1px solid var(--border);">
+    <div class="form-group">
+      <label>انتخاب فایل اکسل (.xlsx) یا CSV</label>
+      <input type="file" name="data_file" accept=".xlsx,.csv" class="form-control" required />
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+        <input type="checkbox" name="update_existing" value="1" checked />
+        اگر قطعه با همین SKU یا کد OEM از قبل وجود داشت، قیمت و موجودی آن به‌روزرسانی شود (در غیر این صورت رد شود)
+      </label>
+    </div>
+    <button type="submit" class="btn btn-accent">شروع پردازش و ایمپورت فایل</button>
+  </form>
+</div>
+
+{% if report %}
+  <div class="card">
+    <h3>گزارش نتیجه ورود گروهی</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card"><span>کل ردیف‌ها</span><strong>{{ report.total_rows|fa_num }}</strong></div>
+      <div class="kpi-card"><span>ثبت جدید</span><strong>{{ report.inserted|fa_num }}</strong></div>
+      <div class="kpi-card"><span>به‌روزرسانی</span><strong>{{ report.updated|fa_num }}</strong></div>
+      <div class="kpi-card"><span>ردشده / تکراری</span><strong>{{ report.skipped|fa_num }}</strong></div>
+    </div>
+    {% if report.errors %}
+      <div class="alert alert-warn">
+        <strong>موارد نیازمند بررسی:</strong>
+        <ul style="margin:6px 0 0;padding-right:18px;">
+          {% for err in report.errors %}<li>{{ err }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

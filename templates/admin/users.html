@@ -1,0 +1,44 @@
+{% extends "admin/layout.html" %}
+{% block title %}مدیریت همکاران و کاربران | یارا یدک{% endblock %}
+
+{% block admin_content %}
+<div class="card">
+  <h3>مدیریت مشتریان، همکاران (تعمیرگاه/فروشگاه) و تأیید حساب‌ها</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>نام / واحد صنفی</th><th>نقش</th><th>شهر و فعالیت</th><th>تأیید و سطح قیمت همکاری</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>
+              <strong>{{ u.name }}</strong><br />
+              <small>{{ u.phone }} {% if u.shop_name %}| {{ u.shop_name }}{% endif %}</small>
+            </td>
+            <td><span class="badge badge-navy">{{ u.role }}</span></td>
+            <td>{{ u.city or '—' }}<br /><small>{{ u.activity_field or '—' }}</small></td>
+            <td>
+              {% if u.role == 'partner' %}
+                <form action="{{ url_for('admin_users') }}" method="post" style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input type="hidden" name="user_id" value="{{ u.id }}" />
+                  <select name="partner_status" class="form-control" style="width:140px;padding:4px 8px;">
+                    <option value="pending" {% if u.partner_status == 'pending' %}selected{% endif %}>در انتظار تأیید</option>
+                    <option value="approved" {% if u.partner_status == 'approved' %}selected{% endif %}>تأییدشده (فعال)</option>
+                    <option value="rejected" {% if u.partner_status == 'rejected' %}selected{% endif %}>رد شده</option>
+                  </select>
+                  <select name="partner_tier" class="form-control" style="width:155px;padding:4px 8px;">
+                    <option value="سطح ۱ (تعمیرگاه)" {% if 'سطح ۱' in u.partner_tier %}selected{% endif %}>سطح ۱ (تعمیرگاه)</option>
+                    <option value="سطح ۲ (عمده‌فروش)" {% if 'سطح ۲' in u.partner_tier %}selected{% endif %}>سطح ۲ (عمده‌فروش)</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">اعمال</button>
+                </form>
+              {% else %}
+                <span style="color:var(--text-light);font-size:0.82rem;">{{ u.partner_tier }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

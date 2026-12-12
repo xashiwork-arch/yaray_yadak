@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}مقالات و آموزش‌های فنی | یارا یدک{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section-header">
+    <div><h2>مقالات و آموزش‌های تخصصی قطعات یدکی</h2><p>راهنمای نگهداری، تشخیص اصالت و تطبیق فنی</p></div>
+  </div>
+  <div class="products-grid" style="grid-template-columns:repeat(3,1fr);">
+    {% for art in articles %}
+      <article class="card">
+        <span class="badge badge-navy">{{ art.category }}</span>
+        <h3 style="margin:10px 0 8px;font-size:1.05rem;">{{ art.title }}</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);">{{ art.summary }}</p>
+        <a href="{{ url_for('article_detail', slug=art.slug) }}" class="btn btn-outline btn-sm">مطالعه کامل ({{ art.read_time }})</a>
+      </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

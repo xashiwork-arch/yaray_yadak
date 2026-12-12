@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}همکاری با ما | پنل تعمیرگاه‌ها و فروشگاه‌ها | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div class="card" style="background:linear-gradient(120deg,#0F2942,#163A5F);color:#FFFFFF;">
+    <span class="badge badge-warn">فروش عمده و B2B</span>
+    <h1 style="color:#FFFFFF;margin:10px 0;">همکاری تجاری با یارا یدک ویژه تعمیرگاه‌ها و فروشگاه‌های لوازم یدکی</h1>
+    <p style="color:#CBD5E1;max-width:760px;">
+      اگر صاحب تعمیرگاه تخصصی خودروهای چینی یا فروشگاه قطعات یدکی هستید، با ثبت‌نام در پنل همکاری یارا یدک به قیمت‌های عمده، استعلام فهرستی چند قطعه و پیش‌فاکتور رسمی دسترسی پیدا کنید.
+    </p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <a href="{{ url_for('register') }}?type=partner" class="btn btn-accent">ثبت‌نام همکار جدید</a>
+      <a href="{{ url_for('inquiry') }}" class="btn btn-outline" style="background:transparent;color:#FFF;border-color:rgba(255,255,255,0.4);">ارسال لیست قطعات برای پیش‌فاکتور</a>
+    </div>
+  </div>
+
+  <div class="products-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="card">
+      <h3>۱. مشاهده نرخ همکاری پس از تأیید</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted);">قیمت همکاری فقط پس از بررسی مشخصات صنفی و تأیید مدیر روی تمام کالاهای سایت فعال می‌شود تا ساختار بازار خرده حفظ شود.</p>
+    </div>
+    <div class="card">
+      <h3>۲. سطوح مختلف همکاران</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted);">امکان تعریف سطح‌های مختلف قیمت‌گذاری (تعمیرگاه‌ها / نمایندگی‌ها / عمده‌فروشان استانی) در سامانه پیاده‌سازی شده است.</p>
+    </div>
+    <div class="card">
+      <h3>۳. ارسال فهرست و پیش‌فاکتور</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted);">در پنل استعلام می‌توانید لیست ۱۰ تا ۵۰ قطعه را یکجا ارسال کرده و پیش‌فاکتور رسمی را در پنل کاربری دریافت کنید.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170">
+  <rect width="200" height="170" rx="14" fill="#F1F5F9"/>
+  <rect x="8" y="8" width="184" height="154" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="78" cy="84" r="24" fill="#163A5F" stroke="#F59E0B" stroke-width="5"/><circle cx="128" cy="108" r="18" fill="#0F2942" stroke="#F59E0B" stroke-width="5"/><path d="M56 76 L140 94 L124 126 L68 106 Z" fill="none" stroke="#1E293B" stroke-width="6" stroke-dasharray="8 4"/>
+  <text x="100" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">ENGINE KIT</text>
+</svg>

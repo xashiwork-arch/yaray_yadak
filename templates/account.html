@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}پنل کاربری و پیگیری سفارش | یارا یدک{% endblock %}
+
+{% block content %}
+<div class="container section">
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div>
+      <h2 style="margin:0 0 4px;color:var(--navy-900);">{{ current_user.name }}</h2>
+      <div style="font-size:0.88rem;color:var(--text-muted);">
+        شماره همراه: {{ current_user.phone }}
+        {% if current_user.shop_name %} | واحد صنفی: <strong>{{ current_user.shop_name }}</strong> ({{ current_user.city }}){% endif %}
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      {% if current_user.role == 'partner' %}
+        {% if current_user.partner_status == 'approved' %}
+          <span class="badge badge-success">حساب همکار تأییدشده ({{ current_user.partner_tier }}) — قیمت همکاری فعال</span>
+        {% elif current_user.partner_status == 'pending' %}
+          <span class="badge badge-warn">حساب همکار در انتظار تأیید مدیر</span>
+        {% else %}
+          <span class="badge badge-danger">حساب همکار رد شده</span>
+        {% endif %}
+      {% endif %}
+      <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">خروج از حساب</a>
+    </div>
+  </div>
+
+  <!-- Orders -->
+  <div class="card">
+    <h3>سفارش‌ها و پیگیری ارسال</h3>
+    {% if orders %}
+      {% for o in orders %}
+        <div style="border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong>کد سفارش: {{ o.order_code }}</strong>
+              <span class="badge badge-navy">{{ 'نرخ همکار' if o.pricing_mode == 'wholesale' else 'نرخ خرده' }}</span>
+              <span class="badge badge-success">{{ o.order_status }}</span>
+            </div>
+            <div style="font-weight:800;color:var(--navy-900);">{{ o.total_amount|fa_price }} تومان</div>
+          </div>
+          <div style="font-size:0.84rem;color:var(--text-muted);margin:6px 0;">
+            ارسال: {{ o.shipping_method }} | وضعیت پرداخت: {{ o.payment_status }}
+          </div>
+          <ul style="margin:6px 0 0;padding-right:18px;font-size:0.86rem;">
+            {% for it in o['items'] %}
+              <li>{{ it.product_name }} ({{ it.oem_code }}) — تعداد {{ it.qty|fa_num }} — {{ it.line_total|fa_price }} تومان</li>
+            {% endfor %}
+          </ul>
+
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;font-size:0.84rem;color:var(--orange-600);font-weight:600;">ثبت درخواست تعویض یا مرجوعی برای این سفارش</summary>
+            <form action="{{ url_for('account_return_request') }}" method="post" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="hidden" name="order_id" value="{{ o.id }}" />
+              <select name="request_type" class="form-control" style="width:160px;">
+                <option value="مرجوعی">مرجوعی کالا</option>
+                <option value="تعویض فنی">تعویض با قطعه سازگار</option>
+              </select>
+              <input type="text" name="reason" class="form-control" style="flex:1;min-width:200px;" placeholder="توضیح دلیل (مثلاً مغایرت پارت‌نامبر)" required />
+              <button type="submit" class="btn btn-primary btn-sm">ثبت درخواست</button>
+            </form>
+          </details>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--text-muted);">هنوز سفارشی ثبت نکرده‌اید.</p>
+    {% endif %}
+  </div>
+
+  <!-- Inquiries -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;">سوابق استعلام قیمت و پیش‌فاکتورها</h3>
+      <a href="{{ url_for('inquiry') }}" class="btn btn-accent btn-sm">ثبت استعلام جدید</a>
+    </div>
+    {% if inquiries %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>کد پیگیری</th>
+              <th>نوع / خودرو</th>
+              <th>درخواست</th>
+              <th>وضعیت</th>
+              <th>پاسخ کارشناس و مبلغ پیش‌فاکتور</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inq in inquiries %}
+              <tr>
+                <td><strong>{{ inq.inquiry_code }}</strong></td>
+                <td>{{ inq.inquiry_mode }}<br /><small>{{ inq.vehicle_info }}</small></td>
+                <td>{{ inq.part_query }}</td>
+                <td><span class="badge {% if 'پیش‌فاکتور' in inq.status or 'پاسخ' in inq.status %}badge-success{% else %}badge-warn{% endif %}">{{ inq.status }}</span></td>
+                <td>
+                  {{ inq.admin_reply or 'در حال بررسی توسط واحد فنی...' }}
+                  {% if inq.quoted_total %}
+                    <div style="font-weight:800;color:var(--navy-900);margin-top:4px;">مبلغ پیش‌فاکتور: {{ inq.quoted_total|fa_price }} تومان</div>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color:var(--text-muted);">هیچ درخواست استعلامی ثبت نشده است.</p>
+    {% endif %}
+  </div>
+
+  {% if returns %}
+    <div class="card">
+      <h3>درخواست‌های تعویض و مرجوعی</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>سفارش</th><th>نوع</th><th>توضیح</th><th>وضعیت</th></tr></thead>
+          <tbody>
+            {% for r in returns %}
+              <tr>
+                <td>{{ r.order_code }}</td>
+                <td>{{ r.request_type }}</td>
+                <td>{{ r.reason }}</td>
+                <td><span class="badge badge-warn">{{ r.status }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
