@@ -4,5 +4,5 @@ __pycache__/
 .pytest_cache/
 yara_yadak.db
 uploads/
-data/
+/data/
 .DS_Store
