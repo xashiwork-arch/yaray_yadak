@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>یارا یدک | پیش‌نمایش آنلاین فروشگاه تخصصی قطعات یدکی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 27, 46, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(9, 27, 46, 0.35);
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: left;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- Demo Role Switcher Strip -->
+  <div class="demo-strip">
+    <div class="container demo-strip-inner">
+      <div id="roleStatusText">
+        <strong>پیش‌نمایش آنلاین (GitHub Pages):</strong> حالت فعال: <strong>مشتری عادی (قیمت خرده‌فروشی)</strong>
+      </div>
+      <div class="demo-actions">
+        <span>تغییر نقش:</span>
+        <button type="button" class="demo-btn active" data-role="customer">مشتری عادی</button>
+        <button type="button" class="demo-btn" data-role="partner">همکار تأییدشده (قیمت عمده)</button>
+        <button type="button" class="demo-btn" data-role="pending">همکار در انتظار تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>تضمین اصالت قطعات جک، لیفان، ام‌وی‌ام، چری، جیلی و برلیانس | فروش خرده و عمده</div>
+      <div class="topbar-links">
+        <a href="intro.html" style="color:#F59E0B;font-weight:700;">فایل معرفی و نقشه راه (HTML)</a>
+        <a href="yara_yadak_intro.pdf" target="_blank" style="color:#CBD5E1;">دانلود PDF معرفی</a>
+        <span>پشتیبانی فنی: ۰۲۱-۸۸۰۰۴۳۲۱</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#top" class="brand-logo">
+        <div class="brand-mark">ی</div>
+        <div class="brand-text">
+          <strong>یارا یدک</strong>
+          <span>YARA YADAK AUTO PARTS</span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <form id="topSearchForm">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="جستجو با کد فنی OEM (مثلاً 1004010GG010)، کد جایگزین یا نام قطعه..."
+            autocomplete="off"
+          />
+          <button type="submit">جستجو</button>
+        </form>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="openInquiryBtn" class="btn-header">درخواست استعلام</button>
+        <button type="button" id="openCartBtn" class="btn-header btn-header-accent">
+          سبد خرید <span class="cart-pill" id="cartCount">۰</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="#top" class="active">صفحه اصلی</a></li>
+          <li><a href="#catalog">فروشگاه قطعات</a></li>
+          <li><a href="#systems">سیستم‌های خودرو</a></li>
+          <li><a href="#oem-samples">تست کد فنی OEM</a></li>
+          <li><a href="#articles">مقالات فنی</a></li>
+          <li><a href="intro.html">معرفی و نقشه راه</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">مرجع تخصصی فروش خرده و عمده قطعات خودرو</span>
+          <h1>قطعه دقیق خودرو را با کد فنی، نام قطعه یا مدل خودرو پیدا کنید</h1>
+          <p>
+            ساختار داده‌ی یکپارچه یارا یدک بدون رکورد تکراری: هر قطعه با کد OEM اصلی، کدهای جایگزین تأییدشده، فهرست خودروهای سازگار، موجودی انبار و نرخ خرده یا همکاری در دسترس شماست.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="#catalog" class="btn btn-accent">مشاهده کاتالوگ قطعات</a>
+            <a href="intro.html" class="btn btn-outline" style="background:transparent;color:#FFF;border-color:rgba(255,255,255,0.35);">سند معرفی و نقشه راه شروع کار</a>
+          </div>
+          <div class="hero-kpis">
+            <div class="hero-kpi"><strong>۲۵ رکورد نمونه (+۳۰۰۰ ظرفیتی)</strong><span>هر قطعه یک رکورد بدون تکرار</span></div>
+            <div class="hero-kpi"><strong>۱۹ مدل خودرو</strong><span>جک، لیفان، ام‌وی‌ام، چری، جیلی، برلیانس</span></div>
+            <div class="hero-kpi"><strong>خرده و عمده (B2B)</strong><span>خرید آنلاین + پیش‌فاکتور</span></div>
+          </div>
+        </div>
+
+        <div class="finder-card">
+          <h2>انتخاب سریع خودرو</h2>
+          <p>برند، مدل و سیستم خودرو را انتخاب کنید تا فقط قطعات سازگار نمایش داده شوند.</p>
+          <div class="form-group">
+            <label>برند خودرو</label>
+            <select id="filterBrand" class="form-control"><option value="">همه برندها</option></select>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>مدل خودرو</label>
+              <select id="filterModel" class="form-control"><option value="">همه مدل‌ها</option></select>
+            </div>
+            <div class="form-group">
+              <label>سیستم خودرو</label>
+              <select id="filterSystem" class="form-control"><option value="">همه سیستم‌ها</option></select>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="applyFinderBtn" class="btn btn-primary" style="flex:1;">نمایش قطعات سازگار</button>
+            <button type="button" id="resetFiltersBtn" class="btn btn-outline">پاک‌کردن</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick OEM Test Chips -->
+    <section id="oem-samples" class="section" style="padding-bottom:10px;">
+      <div class="container">
+        <div class="card" style="margin-bottom:0;">
+          <strong>تست سریع موتور جستجوی کد فنی OEM (بدون حساسیت به خط تیره/فاصله):</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="code-badge oem-chip" data-q="1004010GG010" style="cursor:pointer;">1004010GG010 (کیت تایم S5)</button>
+            <button type="button" class="code-badge oem-chip" data-q="1004-010 gg010" style="cursor:pointer;">1004-010 gg010 (تست فرمت متفاوت)</button>
+            <button type="button" class="code-badge oem-chip" data-q="T11-3501075" style="cursor:pointer;">T11-3501075 (دیسک X33 / تیگو ۵)</button>
+            <button type="button" class="code-badge oem-chip" data-q="1700010U8520" style="cursor:pointer;">1700010U8520 (ساعت DCT ناموجود)</button>
+            <button type="button" class="code-badge oem-chip" data-q="واتر پمپ" style="cursor:pointer;">واتر پمپ (اصلاح تایپی فارسی)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Systems -->
+    <section id="systems" class="section" style="padding-bottom:16px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>دسته‌بندی بر اساس سیستم خودرو (۱۰ گروه)</h2>
+            <p>برای فیلتر کردن قطعات روی هر سیستم کلیک کنید</p>
+          </div>
+        </div>
+        <div id="systemsGrid" class="systems-grid"></div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="section" style="background:#FFFFFF;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>کاتالوگ قطعات یدکی (<span id="resultsCount">۰</span> قطعه)</h2>
+            <p id="activeFilterNote">نمایش تمامی قطعات نمونه با ساختار یکتا</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <label style="font-size:0.86rem;display:flex;align-items:center;gap:6px;">
+              <input type="checkbox" id="inStockOnly" /> فقط موجود در انبار
+            </label>
+          </div>
+        </div>
+        <div id="productsGrid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Articles -->
+    <section id="articles" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div><h2>مقالات و آموزش‌های فنی</h2></div>
+        </div>
+        <div id="articlesGrid" class="products-grid" style="grid-template-columns:repeat(3,1fr);"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;margin-top:0;padding-top:0;">
+        <span>© ۱۴۰۵ فروشگاه اینترنتی تخصصی قطعات یدکی یارا یدک — نسخه پیش‌نمایش آنلاین (GitHub Pages)</span>
+        <span>نسخه کامل بک‌اند (Python + SQLite + اکسل ایمپورت) در مخزن GitHub قرار دارد.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="productModal">بستن ✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="cartModal">بستن ✕</button>
+      <h2 style="margin-top:0;color:var(--navy-900);">سبد خرید آزمایشی</h2>
+      <div id="cartModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Inquiry Modal -->
+  <div id="inquiryModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="inquiryModal">بستن ✕</button>
+      <h2 style="margin-top:0;color:var(--navy-900);">ثبت درخواست استعلام قیمت / پیش‌فاکتور</h2>
+      <form id="inquiryForm">
+        <div class="form-grid">
+          <div class="form-group"><label>نام / تعمیرگاه *</label><input type="text" id="inqName" class="form-control" required /></div>
+          <div class="form-group"><label>شماره تماس *</label><input type="text" id="inqPhone" class="form-control" required placeholder="0912..." /></div>
+        </div>
+        <div class="form-group"><label>نام یا کد فنی قطعه</label><input type="text" id="inqPart" class="form-control" /></div>
+        <div class="form-group"><label>مشخصات خودرو و توضیحات</label><textarea id="inqNotes" rows="3" class="form-control" placeholder="مدل خودرو، سال ساخت یا فهرست چند قطعه..."></textarea></div>
+        <button type="submit" class="btn btn-accent btn-block">ثبت استعلام آزمایشی</button>
+      </form>
+      <div id="inquiryResult" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <script src="js/demo.js"></script>
+</body>
+</html>

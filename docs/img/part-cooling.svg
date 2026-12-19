@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170">
+  <rect width="200" height="170" rx="14" fill="#F1F5F9"/>
+  <rect x="8" y="8" width="184" height="154" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="54" y="54" width="92" height="80" rx="8" fill="#163A5F" stroke="#0F2942" stroke-width="4"/><circle cx="100" cy="94" r="28" fill="#0F2942" stroke="#F59E0B" stroke-width="4"/><circle cx="100" cy="94" r="7" fill="#F59E0B"/><path d="M100 68 V120 M74 94 H126" stroke="#CBD5E1" stroke-width="4"/>
+  <text x="100" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">COOLING</text>
+</svg>

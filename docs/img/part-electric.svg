@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170">
+  <rect width="200" height="170" rx="14" fill="#F1F5F9"/>
+  <rect x="8" y="8" width="184" height="154" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="66" y="56" width="68" height="76" rx="10" fill="#0F2942" stroke="#163A5F" stroke-width="4"/><path d="M106 66 L86 96 H102 L94 122 L116 90 H100 Z" fill="#F59E0B"/>
+  <text x="100" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">ELECTRICAL</text>
+</svg>

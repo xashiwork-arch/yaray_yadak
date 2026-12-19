@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" width="200" height="170">
+  <rect width="200" height="170" rx="14" fill="#F1F5F9"/>
+  <rect x="8" y="8" width="184" height="154" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <path d="M52 104 C58 72, 92 64, 146 72 L138 114 C98 118, 66 116, 52 104 Z" fill="#0F2942" stroke="#F59E0B" stroke-width="4"/><circle cx="88" cy="92" r="14" fill="#F8FAFC" stroke="#F59E0B" stroke-width="3"/><circle cx="122" cy="90" r="9" fill="#CBD5E1"/>
+  <text x="100" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">BODY & LIGHT</text>
+</svg>
